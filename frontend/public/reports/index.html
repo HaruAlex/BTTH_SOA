@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo | GreenFlow</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="reports.css">
+    <script src="../shared/auth.js"></script>
+</head>
+<body>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initAuth();
+        });
+    </script>
+    <!-- Header với Navigation -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GreenFlow</h1>
+                    <span class="brand-tagline">Quản trị bán hàng</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="/" class="nav-link">
+                        Trang chủ
+                    </a>
+                    <a href="/products" class="nav-link">
+                        Sản phẩm
+                    </a>
+                    <a href="/orders" class="nav-link">
+                        Đơn hàng
+                    </a>
+                    <a href="/reports" class="nav-link active">
+                        Báo cáo
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Report Tabs -->
+            <div class="report-tabs">
+                <button class="tab-btn active" onclick="switchTab('dashboard', this)">
+                    Tổng quan
+                </button>
+                <button class="tab-btn" onclick="switchTab('product', this)">
+                    Sản phẩm
+                </button>
+                <button class="tab-btn" onclick="switchTab('order', this)">
+                    Đơn hàng
+                </button>
+                <button class="tab-btn" onclick="switchTab('revenue', this)">
+                    Doanh thu
+                </button>
+                <button class="tab-btn" onclick="switchTab('profit', this)">
+                    Lợi nhuận
+                </button>
+                <button class="tab-btn" onclick="switchTab('inventory', this)">
+                    Tồn kho
+                </button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-cards" id="dashboardCards">
+                    <!-- Cards will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Product Report Tab -->
+            <div id="product" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Hàng bán được</th>
+                                <th>Doanh thu</th>
+                                <th>Chi phí</th>
+                                <th>Lợi nhuận</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <tr><td colspan="6" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Order Report Tab -->
+            <div id="order" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã ĐH</th>
+                                <th>Khách hàng</th>
+                                <th>Số món</th>
+                                <th>Doanh thu</th>
+                                <th>Chi phí</th>
+                                <th>Lợi nhuận</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày tạo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody">
+                            <tr><td colspan="8" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Revenue Report Tab -->
+            <div id="revenue" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Số lượng bán</th>
+                                <th>Doanh thu</th>
+                                <th>Tỷ lệ(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revenueTableBody">
+                            <tr><td colspan="5" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profit Report Tab -->
+            <div id="profit" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Doanh thu</th>
+                                <th>Chi phí</th>
+                                <th>Lợi nhuận</th>
+                                <th>Margin(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profitTableBody">
+                            <tr><td colspan="6" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Report Tab -->
+            <div id="inventory" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Tồn kho</th>
+                                <th>Đã bán</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <tr><td colspan="5" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo - Report Management System</title>
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header với Navigation -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-bar"></i>
+                    <h1>Báo Cáo & Thống Kê</h1>
+                </div>
+                <nav class="main-nav">
+                    <a href="http://localhost:9006/products/manage" class="nav-link">
+                        <i class="fas fa-box"></i> Sản phẩm
+                    </a>
+                    <a href="http://localhost:9005/orders/manage" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Đơn hàng
+                    </a>
+                    <a href="http://localhost:9007/reports/manage" class="nav-link active">
+                        <i class="fas fa-chart-bar"></i> Báo cáo
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Report Tabs -->
+            <div class="report-tabs">
+                <button class="tab-btn active" onclick="switchTab('dashboard')">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </button>
+                <button class="tab-btn" onclick="switchTab('product')">
+                    <i class="fas fa-box"></i> Báo cáo sản phẩm
+                </button>
+                <button class="tab-btn" onclick="switchTab('order')">
+                    <i class="fas fa-shopping-cart"></i> Báo cáo đơn hàng
+                </button>
+                <button class="tab-btn" onclick="switchTab('revenue')">
+                    <i class="fas fa-dollar-sign"></i> Doanh thu
+                </button>
+                <button class="tab-btn" onclick="switchTab('profit')">
+                    <i class="fas fa-chart-line"></i> Lợi nhuận
+                </button>
+                <button class="tab-btn" onclick="switchTab('inventory')">
+                    <i class="fas fa-warehouse"></i> Tồn kho
+                </button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-cards" id="dashboardCards">
+                    <!-- Cards will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Product Report Tab -->
+            <div id="product" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Hàng bán được</th>
+                                <th>Doanh thu</th>
+                                <th>Chi phí</th>
+                                <th>Lợi nhuận</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <tr><td colspan="6" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Order Report Tab -->
+            <div id="order" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã ĐH</th>
+                                <th>Khách hàng</th>
+                                <th>Số món</th>
+                                <th>Doanh thu</th>
+                                <th>Chi phí</th>
+                                <th>Lợi nhuận</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày tạo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody">
+                            <tr><td colspan="8" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Revenue Report Tab -->
+            <div id="revenue" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Số lượng bán</th>
+                                <th>Doanh thu</th>
+                                <th>Tỷ lệ(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revenueTableBody">
+                            <tr><td colspan="5" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Profit Report Tab -->
+            <div id="profit" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Doanh thu</th>
+                                <th>Chi phí</th>
+                                <th>Lợi nhuận</th>
+                                <th>Margin(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profitTableBody">
+                            <tr><td colspan="6" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Inventory Report Tab -->
+            <div id="inventory" class="tab-content">
+                <div class="table-container">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Tồn kho</th>
+                                <th>Đã bán</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <tr><td colspan="5" class="text-center loading">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="../shared/utils.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>

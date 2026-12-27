@@ -1,0 +1,27 @@
+name := """report-service"""
+organization := "com.example"
+
+version := "1.0-SNAPSHOT"
+
+lazy val root = (project in file(".")).enablePlugins(PlayJava)
+
+scalaVersion := "2.13.18"
+
+libraryDependencies += guice
+
+libraryDependencies ++= Seq(
+  javaJdbc,
+  
+  // SQL Server JDBC Driver
+  "com.microsoft.sqlserver" % "mssql-jdbc" % "12.4.2.jre11",
+  
+  // JSON processing
+  "com.fasterxml.jackson.core" % "jackson-databind" % "2.14.3",
+  "com.fasterxml.jackson.datatype" % "jackson-datatype-jsr310" % "2.14.3",
+  
+  // JWT Authentication
+  "com.auth0" % "java-jwt" % "4.4.0",
+
+  // RabbitMQ event transport
+  "com.rabbitmq" % "amqp-client" % "5.25.0"
+)

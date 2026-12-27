@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đơn hàng | GreenFlow</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="orders.css">
+    <script src="../shared/auth.js"></script>
+</head>
+<body>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            initAuth();
+        });
+    </script>
+    <!-- Header với Navigation -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GreenFlow</h1>
+                    <span class="brand-tagline">Quản trị bán hàng</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="/" class="nav-link">
+                        Trang chủ
+                    </a>
+                    <a href="/products" class="nav-link">
+                        Sản phẩm
+                    </a>
+                    <a href="/orders" class="nav-link active">
+                        Đơn hàng
+                    </a>
+                    <a href="/reports" class="nav-link">
+                        Báo cáo
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h2>Danh Sách Đơn Hàng</h2>
+                    <p>Tạo và quản lý đơn hàng, cập nhật trạng thái</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddOrderModal()">
+                    Tạo đơn hàng
+                </button>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm đơn hàng...">
+                <select id="statusFilter" class="filter-select" onchange="loadOrders()">
+                    <option value="">-- Tất cả trạng thái --</option>
+                    <option value="PENDING">Chờ xử lý</option>
+                    <option value="CONFIRMED">Đã xác nhận</option>
+                    <option value="SHIPPED">Đang giao</option>
+                    <option value="COMPLETED">Hoàn thành</option>
+                    <option value="CANCELLED">Đã hủy</option>
+                </select>
+                <button class="btn btn-secondary" onclick="refreshOrders()">
+                    Làm mới
+                </button>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Mã ĐH</th>
+                            <th>Khách hàng</th>
+                            <th>Số lượng</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <tr><td colspan="7" class="text-center loading">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Add Order -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tạo đơn hàng mới</h3>
+                <button class="modal-close" type="button" aria-label="Đóng" onclick="closeOrderModal()">
+                    &times;
+                </button>
+            </div>
+
+            <form id="orderForm" onsubmit="submitOrderForm(event)">
+                <div class="form-group">
+                    <label for="customerName">Tên khách hàng <span class="required">*</span></label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" name="customerEmail">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Số điện thoại</label>
+                    <input type="tel" id="customerPhone" name="customerPhone">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerAddress">Địa chỉ</label>
+                    <input type="text" id="customerAddress" name="customerAddress">
+                </div>
+
+                <div class="form-divider">
+                    <h3>Sản phẩm trong đơn</h3>
+                </div>
+
+                <div id="orderItemsContainer">
+                    <div class="order-item">
+                        <select class="product-select" onchange="updateItemPrice(this)" required>
+                            <option value="">-- Chọn sản phẩm --</option>
+                        </select>
+                        <input type="number" class="item-quantity" min="1" value="1" onchange="updateItemPrice(this)">
+                        <input type="text" class="item-price" readonly>
+                        <button type="button" class="btn-remove-item" onclick="removeOrderItem(this)">
+                            Xóa
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-secondary" onclick="addOrderItem()">
+                    Thêm sản phẩm
+                </button>
+
+                <div class="form-divider"></div>
+
+                <div class="order-summary">
+                    <div class="summary-row">
+                        <span>Tổng tiền:</span>
+                        <strong id="totalAmount">0 ₫</strong>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeOrderModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Tạo đơn hàng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: View Order Details -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="detailsTitle">Chi tiết đơn hàng</h3>
+                <button class="modal-close" type="button" aria-label="Đóng" onclick="closeDetailsModal()">
+                    &times;
+                </button>
+            </div>
+
+            <div id="orderDetailsContent" class="order-details">
+                <!-- Details will be loaded here -->
+            </div>
+
+            <div class="form-actions modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeDetailsModal()">Đóng</button>
+                <select id="statusUpdate" class="filter-select" style="flex: 1;">
+                    <option value="">-- Cập nhật trạng thái --</option>
+                    <option value="PENDING">Chờ xử lý</option>
+                    <option value="CONFIRMED">Đã xác nhận</option>
+                    <option value="SHIPPED">Đang giao</option>
+                    <option value="COMPLETED">Hoàn thành</option>
+                    <option value="CANCELLED">Đã hủy</option>
+                </select>
+                <button type="button" class="btn btn-primary" onclick="updateOrderStatus()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# ~~~~
+
+# Health check endpoint
+GET     /health                     controllers.HomeController.health()
+
+# An example controller showing a sample home page
+GET     /                           controllers.HomeController.index()
+
+# API Đăng nhập thu nhận userName/password và sinh JWT
+POST    /api/auth/login             controllers.AuthController.login(request: Request)
+POST    /login                      controllers.AuthController.login(request: Request)
+
+# API Xác thực JWT token
+POST    /api/auth/verify            controllers.AuthController.verifyToken(request: Request)
+POST    /auth                       controllers.AuthController.verifyToken(request: Request)
+
+# API Hello World có bảo mật bằng Middleware JWT
+GET     /hello                      controllers.HomeController.index()
+
+
+
+# Map static resources from the /public folder to the /assets URL path
+GET     /assets/*file               controllers.Assets.versioned(path="/public", file: Asset)

@@ -1,0 +1,44 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+*.code-workspace
+.project
+.classpath
+.settings/
+.bsp/
+.metals/
+*.swp
+*.swo
+*~
+
+# Java, Play Framework, and sbt build output
+**/target/
+**/project/project/
+**/project/target/
+**/RUNNING_PID
+**/logs/
+*.log
+*.class
+hs_err_pid*.log
+replay_pid*.log
+
+# Node.js build output and dependencies
+**/node_modules/
+**/dist/
+**/coverage/
+npm-debug.log*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary and backup files
+*.tmp
+*.bak

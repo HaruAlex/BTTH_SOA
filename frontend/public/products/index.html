@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm | GreenFlow</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="products.css">
+    <script src="../shared/auth.js"></script>
+</head>
+<body>
+    <script>
+        // Kiểm tra đăng nhập khi trang load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Page loaded, checking auth...');
+            try {
+                initAuth();
+            } catch (error) {
+                console.error('❌ Auth init error:', error);
+            }
+        });
+    </script>
+    <!-- Header với Navigation -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GreenFlow</h1>
+                    <span class="brand-tagline">Quản trị bán hàng</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="/" class="nav-link">
+                        Trang chủ
+                    </a>
+                    <a href="/products" class="nav-link active">
+                        Sản phẩm
+                    </a>
+                    <a href="/orders" class="nav-link">
+                        Đơn hàng
+                    </a>
+                    <a href="/reports" class="nav-link">
+                        Báo cáo
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div>
+                    <h2>Danh Sách Sản Phẩm</h2>
+                    <p>Quản lý toàn bộ sản phẩm, giá cả và tồn kho</p>
+                </div>
+                <button class="btn btn-primary" onclick="openAddProductModal()">
+                    Thêm sản phẩm
+                </button>
+            </div>
+
+            <!-- Filter and Search -->
+            <div class="filter-section">
+                <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm sản phẩm...">
+                <button class="btn btn-secondary" onclick="refreshProducts()">
+                    Làm mới
+                </button>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-container">
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Mã SP</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Chi phí</th>
+                            <th>Tồn kho</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr><td colspan="8" class="text-center loading">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="paginationContainer" style="display: none;">
+                <button class="pagination-btn" onclick="previousPage()" id="prevBtn">Trước</button>
+                <span id="pageInfo"></span>
+                <button class="pagination-btn" onclick="nextPage()" id="nextBtn">Tiếp</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal: Add/Edit Product -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Thêm sản phẩm</h3>
+                <button class="modal-close" type="button" aria-label="Đóng" onclick="closeProductModal()">
+                    &times;
+                </button>
+            </div>
+
+            <form id="productForm" onsubmit="submitProductForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productName">Tên sản phẩm <span class="required">*</span></label>
+                        <input type="text" id="productName" name="name" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Giá <span class="required">*</span></label>
+                        <input type="number" id="productPrice" name="price" min="0" step="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCost">Chi phí <span class="required">*</span></label>
+                        <input type="number" id="productCost" name="cost" min="0" step="1000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productStock">Tồn kho <span class="required">*</span></label>
+                        <input type="number" id="productStock" name="stock" min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label for="productDescription">Mô tả</label>
+                        <textarea id="productDescription" name="description" rows="3" placeholder="Mô tả sản phẩm..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Adjust Stock -->
+    <div id="stockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Điều chỉnh tồn kho</h3>
+                <button class="modal-close" type="button" aria-label="Đóng" onclick="closeStockModal()">
+                    &times;
+                </button>
+            </div>
+
+            <form onsubmit="submitStockAdjustment(event)">
+                <div class="form-group">
+                    <label>Sản phẩm</label>
+                    <input type="text" id="stockProductName" readonly>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tồn kho hiện tại</label>
+                        <input type="number" id="currentStock" readonly>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Loại điều chỉnh <span class="required">*</span></label>
+                        <select id="adjustType" required>
+                            <option value="INCREASE">Nhập kho</option>
+                            <option value="DECREASE">Xuất kho</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Số lượng <span class="required">*</span></label>
+                        <input type="number" id="adjustQuantity" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Lý do</label>
+                        <input type="text" id="adjustReason" placeholder="Nhập lý do điều chỉnh...">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeStockModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Cập nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="products.js"></script>
+</body>
+</html>

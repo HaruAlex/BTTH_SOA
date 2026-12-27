@@ -1,0 +1,21 @@
+# Routes
+# This file defines all application routes (Higher priority routes first)
+# ~~~~
+
+# Home page
+GET     /                            controllers.HomeController.index()
+
+# Health Check (simple)
+GET     /health                      controllers.ReportController.health(request: Request)
+
+# API Endpoints - Báo cáo
+GET     /api/reports/dashboard       controllers.ReportController.getDashboardReport(request: Request)
+GET     /api/reports/orders          controllers.ReportController.getOrderReport(request: Request)
+GET     /api/reports/products        controllers.ReportController.getProductReport(request: Request)
+GET     /api/reports/revenue         controllers.ReportController.getRevenueReport(request: Request)
+GET     /api/reports/profit          controllers.ReportController.getProfitReport(request: Request)
+GET     /api/reports/inventory       controllers.ReportController.getInventoryReport(request: Request)
+GET     /api/reports/health          controllers.ReportController.health(request: Request)
+
+# Map static resources from the /public folder to the /assets URL path
+GET     /assets/*file                controllers.Assets.versioned(path="/public", file: Asset)

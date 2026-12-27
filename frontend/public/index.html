@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenFlow | Quản lý bán hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/home.css">
+    <script src="/shared/auth.js"></script>
+</head>
+<body>
+    <script>
+        // Kiểm tra đăng nhập khi trang load
+        window.addEventListener('DOMContentLoaded', () => {
+            initAuth();
+        });
+    </script>
+    <!-- Navigation -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GreenFlow</h1>
+                    <span class="brand-tagline">Quản trị bán hàng</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="/" class="nav-link active">
+                        Trang chủ
+                    </a>
+                    <a href="/products" class="nav-link">
+                        Sản phẩm
+                    </a>
+                    <a href="/orders" class="nav-link">
+                        Đơn hàng
+                    </a>
+                    <a href="/reports" class="nav-link">
+                        Báo cáo
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="container">
+            <section class="home-hero">
+                <div class="home-hero-copy">
+                    <span class="home-eyebrow">NỀN TẢNG QUẢN TRỊ BÁN HÀNG</span>
+                    <h2>Vận hành bán hàng rõ ràng, liền mạch</h2>
+                    <p>Quản lý sản phẩm, theo dõi đơn hàng và nắm bắt kết quả kinh doanh trên cùng một hệ thống.</p>
+                    <div class="home-actions">
+                        <a href="/orders" class="btn btn-primary">Mở quản lý đơn hàng</a>
+                        <a href="/products" class="btn btn-secondary">Xem danh mục sản phẩm</a>
+                    </div>
+                </div>
+
+                <aside class="home-overview" aria-label="Quy trình quản lý bán hàng">
+                    <div class="overview-heading">
+                        <div>
+                            <span class="overview-kicker">QUY TRÌNH</span>
+                            <h3>Từ sản phẩm đến báo cáo</h3>
+                        </div>
+                        <span class="overview-count">03 bước</span>
+                    </div>
+                    <ol class="overview-list">
+                        <li>
+                            <span class="step-number">01</span>
+                            <div><strong>Quản lý sản phẩm</strong><span>Giá bán và tồn kho</span></div>
+                        </li>
+                        <li>
+                            <span class="step-number">02</span>
+                            <div><strong>Xử lý đơn hàng</strong><span>Thông tin và trạng thái</span></div>
+                        </li>
+                        <li>
+                            <span class="step-number">03</span>
+                            <div><strong>Theo dõi kết quả</strong><span>Doanh thu và lợi nhuận</span></div>
+                        </li>
+                    </ol>
+                    <a class="overview-link" href="/reports">Mở trung tâm báo cáo <span aria-hidden="true">→</span></a>
+                </aside>
+            </section>
+
+            <section class="home-section" aria-labelledby="modules-title">
+                <div class="section-heading">
+                    <div>
+                        <span class="home-eyebrow">KHÔNG GIAN LÀM VIỆC</span>
+                        <h2 id="modules-title">Các phân hệ</h2>
+                    </div>
+                    <p>Chọn khu vực bạn muốn quản lý. Mỗi phân hệ tập trung vào một nhóm công việc cụ thể.</p>
+                </div>
+
+                <div class="module-grid">
+                    <article class="module-card">
+                        <span class="module-number">01 / DANH MỤC</span>
+                        <h3>Sản phẩm</h3>
+                        <p>Quản lý thông tin, giá bán, chi phí và số lượng tồn của từng mặt hàng.</p>
+                        <a class="module-link" href="/products">Đi đến sản phẩm <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="module-card">
+                        <span class="module-number">02 / VẬN HÀNH</span>
+                        <h3>Đơn hàng</h3>
+                        <p>Tạo đơn, tìm kiếm khách hàng và cập nhật trạng thái xử lý.</p>
+                        <a class="module-link" href="/orders">Đi đến đơn hàng <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="module-card">
+                        <span class="module-number">03 / PHÂN TÍCH</span>
+                        <h3>Báo cáo</h3>
+                        <p>Theo dõi doanh thu, lợi nhuận, tình hình bán hàng và tồn kho.</p>
+                        <a class="module-link" href="/reports">Đi đến báo cáo <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="workflow-section" aria-labelledby="workflow-title">
+                <div class="workflow-copy">
+                    <span class="home-eyebrow">CÁCH HỆ THỐNG HOẠT ĐỘNG</span>
+                    <h2 id="workflow-title">Một quy trình thống nhất</h2>
+                    <p>Dữ liệu được tổ chức theo từng bước để đội ngũ dễ vận hành và tra cứu.</p>
+                </div>
+                <ol class="workflow-steps">
+                    <li><span>01</span><strong>Chuẩn hóa danh mục</strong><p>Cập nhật sản phẩm và tồn kho.</p></li>
+                    <li><span>02</span><strong>Ghi nhận giao dịch</strong><p>Theo dõi đơn từ lúc tạo đến khi hoàn tất.</p></li>
+                    <li><span>03</span><strong>Đánh giá hiệu quả</strong><p>Đọc báo cáo dựa trên dữ liệu vận hành.</p></li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <p>GreenFlow · Hệ thống quản lý bán hàng</p>
+        </div>
+    </footer>
+</body>
+</html>
